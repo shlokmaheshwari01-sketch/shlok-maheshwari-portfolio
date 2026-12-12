@@ -1,0 +1,602 @@
+/* ==========================================================================
+   Contact Section Styles - Structured Intensity
+   Interactive Action Grid, One-Click Copy, Resume CTA & Editorial Quote
+   ========================================================================== */
+
+.section--contact {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: var(--section-padding-top);
+  padding-bottom: 0;
+}
+
+.section--contact .grid-container {
+  height: auto;
+  max-width: min(96vw, 1540px);
+  padding-inline: clamp(14px, 2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  margin-block: 0;
+}
+
+.section--contact .section__header {
+  margin-top: 0;
+  margin-bottom: var(--section-header-mb);
+  flex-shrink: 0;
+}
+
+.section--contact .section-tag {
+  color: var(--accent-primary);
+  margin-top: 0;
+  margin-bottom: clamp(2px, 0.4vh, 4px);
+  display: inline-block;
+}
+
+.section--contact .section__title {
+  font-family: var(--font-primary);
+  font-size: var(--text-section);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  margin-top: 2px;
+  margin-bottom: clamp(2px, 0.5vh, 4px);
+  line-height: 1.15;
+}
+
+.section--contact .section__subtitle {
+  font-family: var(--font-primary);
+  font-size: var(--text-section-sub);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+  margin-top: 2px;
+  margin-bottom: 0;
+  line-height: 1.45;
+  max-width: 100%;
+}
+
+.contact__content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8vh, 22px);
+  flex: 1;
+  min-height: 0;
+  justify-content: space-evenly;
+  margin-bottom: clamp(6px, 1vh, 12px);
+}
+
+/* --------------------------------------------------------------------------
+   1. 4-Card Contact Grid
+   -------------------------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 1.4vh, 16px);
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .section--contact {
+    height: auto;
+    min-height: 100vh;
+    max-height: none;
+    overflow-y: auto;
+  }
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: clamp(16px, 2.8vh, 32px) clamp(14px, 1.6vw, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vh, 22px);
+  box-sizing: border-box;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.contact-card:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transform: translateY(-2px);
+}
+
+.contact-card__icon {
+  width: clamp(42px, 5.8vh, 62px);
+  height: clamp(42px, 5.8vh, 62px);
+  border-radius: 10px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.contact-card__icon svg {
+  width: clamp(22px, 3.2vh, 34px);
+  height: clamp(22px, 3.2vh, 34px);
+}
+
+.contact-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-card__label {
+  font-family: var(--font-technical);
+  font-size: clamp(10.5px, 1.35vh, 13px);
+  letter-spacing: var(--tracking-wider);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.contact-card__handle {
+  font-family: var(--font-primary);
+  font-size: clamp(1.02rem, 1.7vh, 1.3rem);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.contact-card__action {
+  margin-top: auto;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: clamp(9px, 1.45vh, 15px) 15px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-technical);
+  font-size: clamp(11px, 1.35vh, 13px);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.contact-btn:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.contact-btn .btn-icon {
+  width: clamp(14px, 1.6vh, 18px);
+  height: clamp(14px, 1.6vh, 18px);
+}
+
+.contact-btn.is-copied {
+  background: #10B981 !important;
+  border-color: #10B981 !important;
+  color: #FFFFFF !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Action Row: Resume & Editorial Quote
+   -------------------------------------------------------------------------- */
+.contact-action-row {
+  display: contents;
+}
+
+.contact-resume,
+.contact-editorial {
+  width: 100%;
+}
+
+.resume-chassis {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: clamp(16px, 2.8vh, 32px) clamp(18px, 2vw, 30px);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(14px, 2vh, 24px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Stack the card and its full-width buttons together. Tying the full-width
+   buttons to pointer type alone squeezed the copy to zero width on tablets. */
+@media (max-width: 768px) {
+  .resume-chassis {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .resume-chassis__actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+  .resume-btn {
+    width: 100%;
+  }
+}
+
+.resume-chassis__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.resume-chassis__title {
+  font-family: var(--font-primary);
+  font-size: clamp(1.18rem, 2vh, 1.55rem);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin: 1px 0 0 0;
+}
+
+.resume-chassis__sub {
+  font-family: var(--font-primary);
+  font-size: clamp(0.92rem, 1.45vh, 1.08rem);
+  color: var(--text-secondary);
+  margin: 2px 0 0 0;
+}
+
+.resume-chassis__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 0;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(11px, 1.6vh, 16px) clamp(16px, 1.8vw, 22px);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-technical);
+  font-size: clamp(12px, 1.5vh, 14.5px);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.resume-btn .btn-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.resume-btn--primary {
+  background-color: var(--supernova-base);
+  background-image: var(--supernova-nebula);
+  background-size: var(--supernova-nebula-size);
+  background-position: 0% 15%, 95% 80%, 50% 10%, 20% 90%, 85% 20%;
+  animation: supernova-nebula 7.5s ease-in-out infinite;
+  color: #FFFFFF;
+  border: 1px solid transparent;
+}
+
+.resume-btn--primary:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 6px 20px rgba(126, 34, 206, 0.35);
+  transform: translateY(-1px);
+}
+
+.resume-btn--secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.resume-btn--secondary:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   3. Newsreader Editorial Statement
+   -------------------------------------------------------------------------- */
+.contact__quote {
+  position: relative;
+  border-left: 4px solid transparent;
+  padding: clamp(16px, 2.8vh, 30px) clamp(18px, 2vw, 30px);
+  margin: 0;
+  background: rgba(41, 98, 255, 0.04);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 1.2vh, 12px);
+}
+
+.contact__quote-text {
+  font-family: var(--font-expressive);
+  font-style: italic;
+  font-size: clamp(1.12rem, 2vh, 1.5rem);
+  line-height: 1.55;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.contact__quote-footer {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.contact__quote-author {
+  font-family: var(--font-technical);
+  font-size: clamp(12px, 1.45vh, 14.5px);
+  font-weight: var(--weight-bold);
+  font-style: normal;
+  color: var(--accent-primary);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.contact__quote-sub {
+  font-family: var(--font-technical);
+  font-size: clamp(11px, 1.3vh, 12.5px);
+  color: var(--text-muted);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-btn--primary {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Light Theme Overrides
+   -------------------------------------------------------------------------- */
+[data-theme="light"] .contact-card,
+[data-theme="light"] .resume-chassis {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .contact-card__icon {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+[data-theme="light"] .contact-btn {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .contact__quote {
+  background: rgba(29, 78, 216, 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   5. Resume In-Webpage Preview Modal
+   -------------------------------------------------------------------------- */
+.resume-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2vh, 24px);
+  box-sizing: border-box;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.resume-modal[hidden] {
+  display: none;
+}
+
+.resume-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.resume-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.resume-modal__chassis {
+  position: relative;
+  z-index: 2;
+  width: min(960px, 94vw);
+  height: min(88vh, 880px);
+  background: var(--bg-surface-elevated, #101010);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 8px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.98);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.resume-modal.is-open .resume-modal__chassis {
+  transform: scale(1);
+}
+
+.resume-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.resume-modal__header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resume-modal__tag {
+  font-family: var(--font-technical);
+  font-size: 10px;
+  letter-spacing: var(--tracking-wider);
+  color: var(--accent-primary);
+  text-transform: uppercase;
+}
+
+.resume-modal__title {
+  font-family: var(--font-primary);
+  font-size: 1.05rem;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.resume-modal__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resume-modal__close-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: var(--radius-xs);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.resume-modal__close-btn:hover {
+  background: var(--bg-secondary);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: scale(1.05);
+}
+
+.resume-modal__close-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.resume-modal__body {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: #141414;
+  position: relative;
+}
+
+.resume-modal__iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Light mode overrides for resume modal */
+[data-theme="light"] .resume-modal__backdrop {
+  background: rgba(241, 238, 229, 0.85);
+}
+
+[data-theme="light"] .resume-modal__chassis {
+  background: #FFFFFF;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .resume-modal__header {
+  background: #F8F7F4;
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .resume-modal__body {
+  background: #EAE6DD;
+}
+
+@media (max-width: 640px) {
+  .resume-modal__chassis {
+    width: 96vw;
+    height: 92vh;
+  }
+  .resume-modal__header {
+    padding: 10px 14px;
+  }
+  .resume-modal__title {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .contact-btn {
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+  .resume-btn {
+    min-height: 46px;
+    padding: 10px 16px;
+    font-size: 12px;
+    justify-content: center;
+  }
+  .contact__quote {
+    padding: 14px 16px;
+    border-left-width: 3px;
+  }
+  .contact__quote-text {
+    font-size: clamp(1rem, 3.8vw, 1.25rem);
+    line-height: 1.45;
+  }
+  .resume-modal__close-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+

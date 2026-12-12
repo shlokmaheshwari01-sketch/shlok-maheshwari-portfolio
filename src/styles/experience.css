@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Experience Section Styles - Structured Intensity
+   Strict 1-Viewport Viewport-Constrained Master-Detail Showcase
+   ========================================================================== */
+
+.section--experience {
+  background-color: var(--bg-secondary);
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: var(--section-padding-top);
+  padding-bottom: clamp(8px, 1.2vh, 16px);
+}
+
+.section--experience .grid-container {
+  height: 100%;
+  max-width: min(96vw, 1540px);
+  padding-inline: clamp(14px, 2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.section--experience .section__header {
+  margin-top: 0;
+  margin-bottom: var(--section-header-mb);
+  flex-shrink: 0;
+}
+
+.section--experience .section-tag {
+  color: var(--accent-primary);
+  margin-top: 0;
+  margin-bottom: clamp(2px, 0.4vh, 4px);
+  display: inline-block;
+}
+
+.section--experience .section__title {
+  font-size: var(--text-section);
+  font-family: var(--font-primary);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  margin-top: 2px;
+  margin-bottom: clamp(2px, 0.5vh, 4px);
+  line-height: 1.15;
+}
+
+.section--experience .section__subtitle {
+  font-size: var(--text-section-sub);
+  line-height: 1.45;
+  color: var(--text-secondary);
+  max-width: 100%;
+  margin-top: 2px;
+  margin-bottom: 0;
+}
+

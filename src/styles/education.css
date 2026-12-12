@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Education & Achievements Section Styles - Structured Intensity
+   Triple-Pillar Modular Showcase & Categorized Skills Matrix
+   ========================================================================== */
+
+.section--education {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: calc(64px + clamp(4px, 0.7vh, 12px));
+  padding-bottom: clamp(6px, 1vh, 12px);
+  /* Eliminate any inherited mono font across all education elements */
+  --font-technical: var(--font-primary);
+  font-family: var(--font-primary);
+}
+
+.section--education .grid-container {
+  height: 100%;
+  max-width: min(96vw, 1540px);
+  padding-inline: clamp(14px, 2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+}
+
+.section--education .section__header {
+  margin-top: 0;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.section--education .section-tag {
+  font-family: var(--font-primary);
+  font-weight: var(--weight-bold);
+  font-size: clamp(10px, 1.2vh, 11px);
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  margin-top: 0;
+  margin-bottom: clamp(2px, 0.4vh, 4px);
+  display: inline-block;
+}
+
+.section--education .section__title {
+  font-family: var(--font-primary);
+  font-size: var(--text-section);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  margin-top: 2px;
+  margin-bottom: clamp(1px, 0.3vh, 3px);
+  line-height: 1.15;
+}
+
+.section--education .section__subtitle {
+  font-family: var(--font-primary);
+  font-size: var(--text-section-sub);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+  margin-top: 2px;
+  margin-bottom: 0;
+  line-height: 1.45;
+  max-width: 100%;
+}
+
+.education__content {
+  --edu-card-gap: clamp(5px, 0.85vh, 14px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  justify-content: flex-start;
+  gap: var(--edu-card-gap);
+  margin-top: 0;
+  margin-bottom: auto;
+}
+
+/* --------------------------------------------------------------------------
+   1. Stacked Full-Width Pillars Layout
+   -------------------------------------------------------------------------- */
+.education-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--edu-card-gap);
+  flex: 0 0 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+.education-skills {
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .section--education {
+    height: auto;
+    min-height: 100vh;
+    max-height: none;
+    overflow-y: auto;
+  }
+  .education-pillars {
+    flex: none;
+  }
+}
+
+.education-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: clamp(2px, 0.35vh, 6px) clamp(10px, 1.2vw, 16px);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.education-card:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.education-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(2px, 0.35vh, 5px);
+  padding-bottom: clamp(1px, 0.25vh, 3px);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.education-card__badge {
+  font-family: var(--font-primary);
+  font-size: clamp(8.5px, 1vh, 10px);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--accent-primary-bright, #38bdf8);
+  text-transform: uppercase;
+}
+
+.education-card__title {
+  font-family: var(--font-primary);
+  font-size: clamp(0.92rem, 1.35vh, 1.15rem);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Core Competencies & Toolkits
+   -------------------------------------------------------------------------- */
+.skills-matrix {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: clamp(3px, 0.45vh, 6px) clamp(10px, 1.2vw, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3px, 0.4vh, 5px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.skills-matrix__title {
+  flex-shrink: 0;
+}
+
+.skills-matrix__groups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(6px, 0.8vw, 14px);
+  width: 100%;
+}
+
+.skills-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+
+.skills-group__label {
+  font-family: var(--font-primary);
+  font-size: clamp(8.5px, 0.95vh, 10px);
+  color: var(--accent-primary-bright, #38bdf8);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.skills-group__items {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  flex-wrap: wrap;
+}
+
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-primary);
+  font-size: clamp(8px, 0.95vh, 9.5px);
+  font-weight: 500;
+  line-height: 1;
+  padding: clamp(2px, 0.3vh, 3.5px) clamp(6px, 0.7vw, 8px);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  transition: all var(--duration-fast) var(--ease-spring);
+  white-space: nowrap;
+}
+
+.skill-pill:hover {
+  border-color: var(--accent-primary-bright, #38bdf8);
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   6. Light Theme Overrides
+   -------------------------------------------------------------------------- */
+[data-theme='light'] .education-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+[data-theme='light'] .skills-matrix {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+[data-theme='light'] .skills-group__label {
+  color: #0369a1;
+}
+
+[data-theme='light'] .skill-pill {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #1e293b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme='light'] .skill-pill:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+  background: #f0f9ff;
+}
+
+/* --------------------------------------------------------------------------
+   Touch layouts: match the other sections' clearance under the fixed nav
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px), (pointer: coarse) {
+  .section--education {
+    padding-top: calc(56px + 24px);
+  }
+}

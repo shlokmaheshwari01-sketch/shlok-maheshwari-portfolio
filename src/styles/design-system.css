@@ -1,0 +1,496 @@
+/* ==========================================================================
+   Design System: Structured Intensity Tokens & Utilities
+   Palette: Pure Black, Warm Ivory, Royal Blue, Coral
+   Fonts: Horizon (hero), Plus Jakarta Sans (primary), IBM Plex Mono (technical), Newsreader (expressive)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. COLOR SYSTEM (Base Primitives)
+     ------------------------------------------------------------------------ */
+  --color-black: #000000;
+  --color-warm-ivory: #F1EEE5;
+  --color-royal-blue: #2962FF;
+  --color-coral: #E8655A;
+
+  /* True black & neutral scale */
+  --color-grey-950: #0A0A0A;
+  --color-grey-900: #141414;
+  --color-grey-850: #1A1A1A;
+  --color-grey-800: #1F1F1F;
+  --color-grey-700: #2E2E2E;
+  --color-grey-600: #444444;
+  --color-grey-500: #666666;
+  --color-grey-400: #888888;
+  --color-grey-300: #AAAAAA;
+  --color-grey-200: #CCCCCC;
+  --color-grey-100: #E0E0E0;
+
+  /* ------------------------------------------------------------------------
+     2. SEMANTIC COLOR TOKENS (Default: Dark Mode / Pure Black)
+     ------------------------------------------------------------------------ */
+  --bg-primary: var(--color-black);
+  --bg-secondary: var(--color-grey-950);
+  --bg-surface: var(--color-grey-900);
+  --bg-surface-elevated: var(--color-grey-850);
+  --bg-glass: rgba(10, 10, 10, 0.75);
+
+  --text-primary: var(--color-warm-ivory);
+  --text-secondary: var(--color-grey-300);
+  --text-muted: var(--color-grey-500);
+  --text-dim: var(--color-grey-600);
+
+  --accent-primary: var(--color-royal-blue);
+  --accent-primary-hover: #1e4bd8;
+  --accent-primary-glow: rgba(41, 98, 255, 0.25);
+
+  --accent-warm: var(--color-coral);
+  --accent-warm-hover: #d3554b;
+  --accent-warm-glow: rgba(232, 101, 90, 0.25);
+
+  --border-subtle: var(--color-grey-800);
+  --border-strong: var(--color-grey-600);
+  --border-focus: var(--color-royal-blue);
+
+  /* Standardized Supernova Multi-Color Nebula Tokens (Organic Radial Blends) */
+  --supernova-blue: #1e3a8a;
+  --supernova-purple: #7e22ce;
+  --supernova-orange: #c2410c;
+  --supernova-base: #1a1240;
+  --supernova-nebula:
+    radial-gradient(65% 110% at 15% 25%, rgba(126, 34, 206, 0.96) 0%, transparent 72%),
+    radial-gradient(60% 105% at 82% 72%, rgba(194, 65, 12, 0.94) 0%, transparent 70%),
+    radial-gradient(70% 115% at 52% 18%, rgba(30, 58, 138, 0.96) 0%, transparent 74%),
+    radial-gradient(58% 100% at 28% 82%, rgba(194, 65, 12, 0.88) 0%, transparent 72%),
+    radial-gradient(72% 110% at 78% 22%, rgba(126, 34, 206, 0.92) 0%, transparent 74%);
+  --supernova-nebula-size: 210% 210%, 220% 220%, 195% 195%, 230% 230%, 205% 205%;
+
+  /* Supernova Variant: Emerald / Cyan / Amber */
+  --supernova-emerald-base: #062c24;
+  --supernova-emerald-nebula:
+    radial-gradient(65% 110% at 15% 25%, rgba(16, 185, 129, 0.96) 0%, transparent 72%),
+    radial-gradient(60% 105% at 82% 72%, rgba(217, 119, 6, 0.92) 0%, transparent 70%),
+    radial-gradient(70% 115% at 52% 18%, rgba(6, 182, 212, 0.95) 0%, transparent 74%),
+    radial-gradient(58% 100% at 28% 82%, rgba(245, 158, 11, 0.88) 0%, transparent 72%),
+    radial-gradient(72% 110% at 78% 22%, rgba(5, 150, 105, 0.94) 0%, transparent 74%);
+
+  /* Supernova Variant: Sapphire / Magenta / Coral */
+  --supernova-prism-base: #1e1338;
+  --supernova-prism-nebula:
+    radial-gradient(65% 110% at 15% 25%, rgba(219, 39, 119, 0.96) 0%, transparent 72%),
+    radial-gradient(60% 105% at 82% 72%, rgba(232, 101, 90, 0.94) 0%, transparent 70%),
+    radial-gradient(70% 115% at 52% 18%, rgba(37, 99, 235, 0.96) 0%, transparent 74%),
+    radial-gradient(58% 100% at 28% 82%, rgba(14, 165, 233, 0.9) 0%, transparent 72%),
+    radial-gradient(72% 110% at 78% 22%, rgba(192, 38, 211, 0.94) 0%, transparent 74%);
+
+  /* ------------------------------------------------------------------------
+     3. TYPOGRAPHY SYSTEM
+     ------------------------------------------------------------------------ */
+  --font-hero: 'Horizon', 'Orbitron', 'Space Grotesk', sans-serif;
+  --font-primary: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-technical: 'IBM Plex Mono', 'Fira Code', monospace;
+  --font-expressive: 'Newsreader', 'Georgia', serif;
+
+  /* Fluid font scales via clamp() */
+  --text-hero: clamp(2.125rem, 5.5vw, 5rem);        /* ~34px to 80px */
+  --text-section: clamp(2.125rem, 3.8vh, 2.85rem);   /* ~34px to 46px */
+  --text-section-sub: clamp(0.975rem, 1.65vh, 1.2rem); /* ~15.6px to 19.2px */
+  --text-subsection: clamp(1.25rem, 2vw, 1.5rem);  /* ~20px to 24px */
+  --text-body: clamp(1rem, 1.125vw, 1.125rem);      /* ~16px to 18px */
+  --text-ui: clamp(0.75rem, 0.875vw, 0.875rem);    /* ~12px to 14px */
+  --text-mono: clamp(0.6875rem, 0.8vw, 0.8125rem); /* ~11px to 13px */
+  --text-editorial: clamp(2rem, 3.5vw, 3.5rem);    /* ~32px to 56px */
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+  --tracking-wider: 0.12em;
+  --tracking-hero: 0.15em;
+  --tracking-mono: 0.08em;
+
+  /* ------------------------------------------------------------------------
+     4. SPACING SCALE (8px Base System)
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+  --space-24: 6rem;    /* 96px */
+  --space-32: 8rem;    /* 128px */
+
+  /* ------------------------------------------------------------------------
+     5. GRID & LAYOUT
+     ------------------------------------------------------------------------ */
+  --grid-columns: 12;
+  --grid-gap: var(--space-6);
+  --grid-margin: clamp(14px, 2vw, 32px);
+  --grid-margin-mobile: var(--space-4);
+  --max-content-width: min(96vw, 1540px);
+  --section-padding-top: calc(64px + clamp(12px, 1.8vh, 22px));
+  --section-header-mb: clamp(4px, 0.8vh, 10px);
+
+  /* Radii */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* ------------------------------------------------------------------------
+     6. MOTION & INTERACTION (160–280ms UI timing)
+     ------------------------------------------------------------------------ */
+  --duration-instant: 100ms;
+  --duration-fast: 160ms;
+  --duration-normal: 220ms;
+  --duration-slow: 280ms;
+  --duration-narrative: 600ms;
+
+  --ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0, 0, 0.25, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE OVERRIDES (High-Contrast Crisp White & Deep Slate)
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F6F7F9;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #F8FAFC;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --text-dim: #94A3B8;
+
+  --accent-primary: #1D4ED8;
+  --accent-primary-hover: #1E40AF;
+  --accent-primary-glow: rgba(29, 78, 216, 0.18);
+
+  --accent-warm: #DC2626;
+  --accent-warm-hover: #B91C1C;
+  --accent-warm-glow: rgba(220, 38, 38, 0.18);
+
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-focus: #1D4ED8;
+}
+
+/* --------------------------------------------------------------------------
+   TYPOGRAPHY ROLE UTILITY CLASSES
+   -------------------------------------------------------------------------- */
+.text-hero {
+  font-family: var(--font-hero);
+  font-size: var(--text-hero);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-hero);
+  text-transform: uppercase;
+}
+
+.text-section {
+  font-family: var(--font-primary);
+  font-size: var(--text-section);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+}
+
+.text-subsection {
+  font-family: var(--font-primary);
+  font-size: var(--text-subsection);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+}
+
+.text-body {
+  font-family: var(--font-primary);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.text-ui {
+  font-family: var(--font-primary);
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.text-mono {
+  font-family: var(--font-technical);
+  font-size: var(--text-mono);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.text-editorial {
+  font-family: var(--font-expressive);
+  font-size: var(--text-editorial);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   GRID CONTAINER & LAYOUT UTILITIES
+   -------------------------------------------------------------------------- */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  gap: var(--grid-gap);
+  max-width: var(--max-content-width);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .grid-container {
+    padding-inline: var(--grid-margin-mobile);
+    gap: var(--space-4);
+  }
+}
+
+.col-span-12 { grid-column: span 12; }
+.col-span-8  { grid-column: span 8; }
+.col-span-7  { grid-column: span 7; }
+.col-span-6  { grid-column: span 6; }
+.col-span-5  { grid-column: span 5; }
+.col-span-4  { grid-column: span 4; }
+.col-span-3  { grid-column: span 3; }
+
+@media (max-width: 900px) {
+  .col-span-8,
+  .col-span-7,
+  .col-span-6 {
+    grid-column: span 12;
+  }
+  .col-span-5,
+  .col-span-4,
+  .col-span-3 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 600px) {
+  .col-span-4,
+  .col-span-3 {
+    grid-column: span 12;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SIGNATURE DESIGN MOTIFS & ATOMS
+   -------------------------------------------------------------------------- */
+.editorial-rule {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-subtle);
+  border: none;
+  margin-block: var(--space-6);
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-technical);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--accent-primary);
+  text-transform: uppercase;
+}
+
+
+
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-technical);
+  font-size: var(--text-mono);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.badge:hover {
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-primary);
+  font-size: var(--text-ui);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-default);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+  box-shadow: 0 4px 16px var(--accent-primary-glow);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.btn-warm {
+  background-color: var(--accent-warm);
+  color: #FFFFFF;
+}
+
+.btn-warm:hover {
+  background-color: var(--accent-warm-hover);
+  box-shadow: 0 4px 16px var(--accent-warm-glow);
+  transform: translateY(-1px);
+}
+
+/* Standardized Supernova Reusable Pattern (Organic, Non-Linear Cloud Blends) */
+@keyframes supernova-nebula {
+  0% {
+    background-position: 0% 15%, 95% 80%, 50% 10%, 20% 90%, 85% 20%;
+  }
+  33% {
+    background-position: 80% 70%, 15% 25%, 25% 85%, 90% 15%, 30% 45%;
+  }
+  67% {
+    background-position: 35% 95%, 65% 10%, 95% 45%, 10% 35%, 60% 85%;
+  }
+  100% {
+    background-position: 0% 15%, 95% 80%, 50% 10%, 20% 90%, 85% 20%;
+  }
+}
+
+.supernova-fill {
+  background-color: var(--supernova-base);
+  background-image: var(--supernova-nebula);
+  background-size: var(--supernova-nebula-size);
+  background-position: 0% 15%, 95% 80%, 50% 10%, 20% 90%, 85% 20%;
+  animation: supernova-nebula 7.5s ease-in-out infinite;
+}
+
+.supernova-border-left {
+  position: relative;
+  border-left: 4px solid transparent;
+}
+
+.supernova-border-left::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  width: 4px;
+  background-color: var(--supernova-base);
+  background-image: var(--supernova-nebula);
+  background-size: 320% 240%, 320% 240%, 300% 220%, 340% 250%, 310% 230%;
+  background-position: 0% 15%, 95% 80%, 50% 10%, 20% 90%, 85% 20%;
+  animation: supernova-nebula 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.supernova-border-hover {
+  position: relative;
+}
+
+.supernova-border-hover::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background-color: var(--sn-base, var(--supernova-base));
+  background-image: var(--sn-nebula, var(--supernova-nebula));
+  background-size: var(--supernova-nebula-size);
+  background-position: 0% 15%, 95% 80%, 50% 10%, 20% 90%, 85% 20%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-default);
+  pointer-events: none;
+}
+
+.supernova-border-hover--emerald {
+  --sn-base: var(--supernova-emerald-base);
+  --sn-nebula: var(--supernova-emerald-nebula);
+}
+
+.supernova-border-hover--prism {
+  --sn-base: var(--supernova-prism-base);
+  --sn-nebula: var(--supernova-prism-nebula);
+}
+
+.supernova-border-hover:hover::before,
+.supernova-border-hover:focus-visible::before {
+  opacity: 1;
+  animation: supernova-nebula 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supernova-fill,
+  .supernova-border-left::before,
+  .supernova-border-hover:hover::before,
+  .supernova-border-hover:focus-visible::before {
+    animation: none;
+  }
+}
