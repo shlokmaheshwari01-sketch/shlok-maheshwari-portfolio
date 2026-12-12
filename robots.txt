@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shlokmaheshwari01-sketch.github.io/shlok-maheshwari-portfolio/sitemap.xml
