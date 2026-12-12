@@ -28,7 +28,7 @@ To test an existing deployment, set the environment variable `SITE_URL` to its H
 | Change | Source |
 | --- | --- |
 | Identity, contact, positioning, degree, electives, achievements and skills | `src/js/profile.js` |
-| Employers and responsibilities | `src/js/experience-data.js` |
+| Employer logos, key impact and responsibilities | `src/js/experience-data.js` |
 | Case studies, screenshots, demo URLs and technologies | `src/js/projects-data.js` |
 | Hero badges, section headings and dialog structure | `index.html` |
 | Visual adjustments | `src/styles/portfolio.css` |
@@ -65,3 +65,10 @@ Use anchor links, scrolling, Page Up, Page Down, Home and End to navigate. On ta
 ## Attribution
 
 Adapted from [Prashant Shukla’s MIT-licensed portfolio](https://github.com/prashant1873/me/tree/1cc964df1e7c3d66e6f2965109347b56c7d94a39). The original MIT notice is in LICENSE and distributed in the built site. Three.js and PDF.js notices are included in public. GSAP retains its own [license](https://gsap.com/standard-license/). The software license does not grant permission to reuse personal documents, names or portfolio screenshots.
+
+
+## Company images
+
+The experience cards, calendar entries and Three.js timeline share the logo configuration in `src/js/experience-data.js`. Keep each image's original pixel dimensions in the configuration. The `span` sets its width within the animated ring and `plate` sets a contrasting background when needed.
+
+[PATHtoIP](https://www.pathtoip.com/wp-content/themes/pathtoip_wp/assets/images/updated_logo.png) and [NK Kothari](https://nkkothari.com/images/nk-kothari.webp) supplied the artwork through their public sites. The two [Kalam Labs variants](https://github.com/prashant1873/me/tree/1cc964df1e7c3d66e6f2965109347b56c7d94a39/public/images/logos) match the provided reference. All corporate marks belong to their respective owners and identify past or current employers.

@@ -2,7 +2,6 @@
 
 ## Optional additions
 
-- Approved employer logo artwork is unavailable. The timeline uses typeset company names. Add artwork only after confirming the right to publish it.
 - No separate affiliated college or certification was listed in the approved CV. The education section uses Pratap University, the BCA dates and electives from the CV.
 - Google Apps Script is omitted because the materials reviewed did not establish its use.
 - Update the end month for PATHtoIP LLP if the role changes. The site reproduces the current role as stated in the December 2026 CV.

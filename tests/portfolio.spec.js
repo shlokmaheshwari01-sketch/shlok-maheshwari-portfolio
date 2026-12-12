@@ -149,7 +149,7 @@ test('nine viewport sizes and visible layout bounds', async ({ page: p }) => {
     const issues = await p.evaluate(() => {
       const elems = [
         ...document.querySelectorAll(
-          'h1,h2,.site-nav__actions,.site-nav__name,.hero-links,.contact-card,.education-card,.project-item,.hero__meta,.hero__metadata,.contact-card__handle,.skill-pill,.project-item.is-open .project-actions',
+          'h1,h2,.role-head,.key-impact,.site-nav__actions,.site-nav__name,.hero-links,.contact-card,.education-card,.project-item,.hero__meta,.hero__metadata,.contact-card__handle,.skill-pill,.project-item.is-open .project-actions',
         ),
       ];
       const bad = elems
@@ -190,4 +190,30 @@ test.describe('touch', () => {
     await p.tap('#modal-close-btn');
     await expect(p.locator('#project-modal')).toBeHidden();
   });
+});
+
+test('each employer has its matching logo and CV outcome in both themes', async ({ page: p }) => {
+  await open(p, 'experience');
+  const entries = [
+    ['PATHtoIP LLP', 'pathtoip.png', '25% increase in follow-up completion'],
+    ['NK Kothari', 'nk-kothari.webp', '35% reduction in client onboarding time'],
+    ['Kalam Labs', 'kalam-labs.png', '1,500+ students reached in one month'],
+  ];
+  for (const theme of ['dark', 'light']) {
+    await p.click('#theme-opt-' + theme);
+    for (const [i, [company, file, impact]] of entries.entries()) {
+      await p.click('#role-nav [data-role="' + i + '"]');
+      await expect(p.locator('#experience-detail h3')).toHaveText(company);
+      const name = i === 2 && theme === 'light' ? 'kalam-labs-light.png' : file;
+      const logo = p.locator('.role-head img:visible');
+      await expect(logo).toHaveAttribute('src', './companies/' + name);
+      await logo.evaluate((img) => img.decode());
+      await expect(p.locator('.key-impact strong')).toHaveText(impact);
+      await expect(p.locator('.key-impact')).toBeVisible();
+    }
+  }
+  await p.click('.period');
+  await expect(p.locator('.tracks img:visible')).toHaveCount(3);
+  await p.click('.tracks [data-role="1"] img:visible');
+  await expect(p.locator('.key-impact strong')).toHaveText(entries[1][2]);
 });

@@ -3,6 +3,12 @@ import { roles } from './experience-data.js';
 const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const label = (d) => (d ? months[Number(d.slice(5)) - 1] + ' ' + d.slice(0, 4) : 'Present');
 const period = (r) => label(r.start) + ' – ' + label(r.end);
+function companyMark({ logo }) {
+  return `<span class="company-mark" style="--plate:${logo.plate || 'var(--bg-secondary)'}">
+    <img src="${logo.src}" width="${logo.width}" height="${logo.height}" alt="" loading="lazy">
+    ${logo.light ? `<img src="${logo.light}" width="${logo.width}" height="${logo.height}" alt="" loading="lazy">` : ''}
+  </span>`;
+}
 export function initExperience() {
   const nav = document.querySelector('#role-nav'),
     panel = document.querySelector('#experience-detail');
@@ -19,9 +25,16 @@ export function initExperience() {
     scene?.focusNode(index, reduced.matches ? 0 : 0.55);
     nav.querySelectorAll('[data-role]').forEach((b, i) => b.setAttribute('aria-pressed', i === index));
     panel.innerHTML = `
+    <div class="role-head">
+    ${companyMark(r)}
+    <div class="role-heading"><h3>${r.company}</h3><h4>${r.role}</h4></div>
     <button data-calendar class="period" aria-label="Open experience calendar, ${period(r)}">${period(r)} ↗</button>
-    <h3>${r.company}</h3><h4>${r.role}</h4>
     <p>${r.summary}</p>
+    </div>
+    <div class="key-impact">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M10.3 0 1.7 9h5.1L5.7 16l8.6-9H9.2z"/></svg>
+      <span>Key impact</span><strong>${r.impact}</strong>
+    </div>
     <ul>${r.points
       .slice(0, 2)
       .map((t) => '<li>' + t + '</li>')
@@ -58,7 +71,7 @@ export function initExperience() {
  <div class="tracks">${roles
    .map(
      (r, i) =>
-       `<button data-role="${i}"><b>${r.short} · ${r.company}</b><span>${r.role}</span>${period(r)}</button>`,
+       `<button data-role="${i}"><b>${companyMark(r)}${r.company}</b><span>${r.role}</span>${period(r)}</button>`,
    )
    .reverse()
    .join('')}</div>`;

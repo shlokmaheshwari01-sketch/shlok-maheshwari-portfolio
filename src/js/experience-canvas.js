@@ -2,23 +2,15 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { roles } from './experience-data.js';
 
-function wordmark(name, color) {
-  const svg =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="124"><text x="240" y="89" text-anchor="middle" fill="' +
-    color +
-    '" font-family="Arial" font-weight="bold" font-size="78">' +
-    name +
-    '</text></svg>';
-  return 'data:image/svg+xml,' + encodeURIComponent(svg);
-}
 export const MILESTONES = roles.map((r, i) => ({
   id: r.key,
   company: r.name,
   x: (i - 1) * 5.6,
-  logoDark: wordmark(r.name, 'white'),
-  logoLight: wordmark(r.name, '#15213e'),
-  logoW: 2.45,
-  logoH: 0.635,
+  logoDark: r.logo.src,
+  logoLight: r.logo.light || r.logo.src,
+  plate: r.logo.plate,
+  logoW: r.logo.span,
+  logoH: (r.logo.span * r.logo.height) / r.logo.width,
   color: [0x2962ff, 0x00c4b9, 0x9268fa][i],
   colorLight: [0x174bb4, 0x008875, 0x6333da][i],
 }));
@@ -108,7 +100,11 @@ export function initExperienceCanvas(container, options = {}) {
 
   // 2. Camera & Scene (Orthographic projection prevents tangential elliptical distortion at horizon ends)
   const scene = new THREE.Scene();
-  const frustumHeight = 5.4;
+  // Narrow screens keep all employers in reach as the current one grows.
+  const extent = Math.max(...MILESTONE_X.map(Math.abs)) + 2.65;
+  const viewHeight = () => Math.max(5.4, (2 * extent * height) / width);
+  const centerFor = (x) => Math.sign(x) * Math.min(Math.abs(x), Math.max(0, frustumWidth / 2 - extent));
+  let frustumHeight = viewHeight();
   let frustumWidth = frustumHeight * (width / height);
   const camera = new THREE.OrthographicCamera(
     -frustumWidth / 2,
@@ -327,34 +323,18 @@ export function initExperienceCanvas(container, options = {}) {
     orbitRing.renderOrder = 6;
     nodeGroup.add(orbitRing);
 
-    // C. Medallion Backing Disc (Pure white in light mode, dark obsidian in dark mode)
-    const backMaterial = new THREE.MeshStandardMaterial({
-      color: colors.medallionBack,
-      metalness: colors.medallionMetalness,
-      roughness: colors.medallionRoughness,
-      transparent: false,
-      opacity: 1.0,
-      depthWrite: true,
-      depthTest: true,
-    });
+    // Keep brand colors independent of scene lighting. Place the disc just above the depth mask.
+    const backMaterial = new THREE.MeshBasicMaterial({ color: milestone.plate || colors.medallionBack });
     const backMesh = new THREE.Mesh(sharedBackGeo, backMaterial);
-    backMesh.position.z = 0.0;
-    backMesh.renderOrder = 1;
+    backMesh.position.z = 0.015;
     nodeGroup.add(backMesh);
 
-    // D. Front Logo Face (100% Upright Native Aspect Plane)
-    const logoDarkTexture = textureLoader.load(milestone.logoDark || milestone.logo);
-    logoDarkTexture.colorSpace = THREE.SRGBColorSpace;
-    logoDarkTexture.generateMipmaps = true;
-    logoDarkTexture.minFilter = THREE.LinearMipmapLinearFilter;
-    logoDarkTexture.magFilter = THREE.LinearFilter;
-
-    const logoLightTexture = textureLoader.load(milestone.logoLight || milestone.logo);
-    logoLightTexture.colorSpace = THREE.SRGBColorSpace;
-    logoLightTexture.generateMipmaps = true;
-    logoLightTexture.minFilter = THREE.LinearMipmapLinearFilter;
-    logoLightTexture.magFilter = THREE.LinearFilter;
-
+    const logoDarkTexture = textureLoader.load(milestone.logoDark);
+    const logoLightTexture =
+      milestone.logoLight === milestone.logoDark
+        ? logoDarkTexture
+        : textureLoader.load(milestone.logoLight);
+    logoDarkTexture.colorSpace = logoLightTexture.colorSpace = THREE.SRGBColorSpace;
     const currentLogoTexture = isInitialLight ? logoLightTexture : logoDarkTexture;
 
     // PlaneGeometry in XY plane naturally faces camera (+Z) with standard upright orientation
@@ -368,7 +348,7 @@ export function initExperienceCanvas(container, options = {}) {
       alphaTest: 0.08,
     });
     const logoMesh = new THREE.Mesh(logoPlaneGeo, logoMat);
-    logoMesh.position.z = 0.065; // Sit slightly in front of medallion face
+    logoMesh.position.z = 0.08; // Sit slightly in front of medallion face
     logoMesh.renderOrder = 3;
     nodeGroup.add(logoMesh);
 
@@ -499,7 +479,7 @@ export function initExperienceCanvas(container, options = {}) {
   function focusNode(index, duration = 0.5) {
     if (index < 0 || index >= MILESTONES.length) return;
     activeIndex = index;
-    targetCameraX = MILESTONES[index].x;
+    targetCameraX = centerFor(MILESTONES[index].x);
 
     // Smooth camera translation on the X-axis
     gsap.to(camera.position, {
@@ -585,11 +565,9 @@ export function initExperienceCanvas(container, options = {}) {
         : colors.orbitRingInactiveOpacity;
       node.orbitRing.material.needsUpdate = true;
 
-      node.backMaterial.color.setHex(colors.medallionBack);
-      node.backMaterial.metalness = colors.medallionMetalness;
-      node.backMaterial.roughness = colors.medallionRoughness;
+      node.backMaterial.color.set(node.data.plate || colors.medallionBack);
 
-      // Swap the wordmarks for the selected theme
+      // Swap the logo variants for the selected theme
       node.logoMat.map = isLight ? node.logoLightTexture : node.logoDarkTexture;
       node.logoMat.needsUpdate = true;
 
@@ -614,7 +592,10 @@ export function initExperienceCanvas(container, options = {}) {
     if (!container || destroyed) return;
     width = container.clientWidth || 1000;
     height = container.clientHeight || 215;
+    frustumHeight = viewHeight();
     frustumWidth = frustumHeight * (width / height);
+    gsap.killTweensOf(camera.position);
+    camera.position.x = centerFor(MILESTONES[activeIndex].x);
     camera.left = -frustumWidth / 2;
     camera.right = frustumWidth / 2;
     camera.top = frustumHeight / 2;
@@ -731,7 +712,7 @@ export function initExperienceCanvas(container, options = {}) {
       node.backMesh.material.dispose();
       node.logoMesh.geometry.dispose();
       if (node.logoDarkTexture) node.logoDarkTexture.dispose();
-      if (node.logoLightTexture) node.logoLightTexture.dispose();
+      if (node.logoLightTexture !== node.logoDarkTexture) node.logoLightTexture.dispose();
       node.logoMat.dispose();
       node.halo.material.dispose();
       node.hit.material.dispose();

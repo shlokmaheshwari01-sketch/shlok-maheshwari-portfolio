@@ -2,6 +2,8 @@
 export const roles = [
   {
     key: 'path',
+    logo: { src: './companies/pathtoip.png', width: 140, height: 124, span: 1.94, plate: '#ffffff' },
+    impact: '25% increase in follow-up completion',
     name: 'PATHtoIP',
     company: 'PATHtoIP LLP',
     short: 'IP',
@@ -11,7 +13,7 @@ export const roles = [
       'I coordinate client requests and technical work for an intellectual property consulting firm.',
     points: [
       'Kept documentation and action trackers current for 20+ client and prospect records.',
-      'Coordinated handoffs between clients and technical teams, improving follow-up completion by 25%.',
+      'Coordinated client requirements and handoffs to technical teams.',
       'Tracked deadlines, blockers and dependencies for 12+ deliverables across three workstreams.',
       'Reviewed 20+ client documents and research outputs for quality before delivery.',
     ],
@@ -19,6 +21,8 @@ export const roles = [
   },
   {
     key: 'nk',
+    logo: { src: './companies/nk-kothari.webp', width: 350, height: 127, span: 2.47, plate: '#12151c' },
+    impact: '35% reduction in client onboarding time',
     name: 'NK Kothari',
     company: 'NK Kothari',
     short: 'NK',
@@ -27,7 +31,7 @@ export const roles = [
     role: 'Founder’s Office (Client Operations & Growth)',
     summary: 'I worked with the founder to improve onboarding and service for wealth management clients.',
     points: [
-      'Standardized onboarding and review workflows, reducing onboarding turnaround time by 35%.',
+      'Standardized how the team onboarded clients and reviewed their accounts.',
       'Worked with the founder on customer experience and day-to-day service improvements.',
       'Compared 10+ competitors across three regional markets to identify opportunities for growth.',
     ],
@@ -35,6 +39,14 @@ export const roles = [
   },
   {
     key: 'kl',
+    logo: {
+      src: './companies/kalam-labs.png',
+      light: './companies/kalam-labs-light.png',
+      width: 337,
+      height: 300,
+      span: 1.92,
+    },
+    impact: '1,500+ students reached in one month',
     name: 'Kalam Labs',
     company: 'Kalam Labs',
     short: 'KL',
@@ -44,7 +56,7 @@ export const roles = [
     summary:
       'I coordinated college workshops and built an onboarding workflow for student representatives.',
     points: [
-      'Coordinated workshops at 10+ colleges, reaching 1,500+ students in one month.',
+      'Coordinated workshops at 10+ colleges.',
       'Connected Google Forms, Sheets and Zapier to support onboarding for 30+ representatives.',
       'Used Tableau and A/B testing to identify campaign changes that increased click-through rate by 20%.',
     ],
