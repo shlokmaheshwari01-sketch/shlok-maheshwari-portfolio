@@ -19,9 +19,9 @@ export const PROJECTS = [
     liveUrl: 'https://categorylens-standalone.vercel.app/#categorylens/business-case',
     githubUrl:
       'https://github.com/shlokmaheshwari01-sketch/categorylens-standalone/tree/design/categorylens-dimensional-dashboard',
-    oneLiner: 'Where is category growth creating value, and where is it eroding contribution?',
+    oneLiner: 'See which food categories make money and where profit may be slipping.',
     narrative:
-      'CategoryLens explores commercial performance in a fictional food delivery business. It compares category and product economics, surfaces a margin and discount signal, and lets a reviewer test pricing assumptions in an interactive case.',
+      'CategoryLens is a practice dashboard for a made-up food delivery business. It shows how sales, discounts and costs affect profit across food categories and products.',
     techStack: tech(['HTML', 'CSS', 'JavaScript', 'Vercel']),
     screenshots: slides([
       ['categorylens-overview.jpg', 'CategoryLens � simulated commercial overview and category imagery'],
@@ -30,25 +30,25 @@ export const PROJECTS = [
     ]),
     innovations: [
       {
-        metric: 'Diagnosis',
-        title: 'Growth and margin',
-        desc: 'Compare adjacent six-month periods to identify where revenue growth is outpacing contribution and where discount intensity warrants further investigation.',
+        metric: 'WHAT',
+        title: 'See how the business is doing',
+        desc: 'Check sales and profit together. The sample case shows sales rising while profit margin falls.',
       },
       {
-        metric: 'Assortment',
-        title: 'Category and product economics',
-        desc: 'Move from category performance to product contribution, then compare stronger and weaker items while keeping the generic product names intact.',
+        metric: 'HOW',
+        title: 'Follow the case in three steps',
+        desc: 'Open the Business Case, review the numbers, compare products, then adjust the sliders to try a price or discount change. You can download the report.',
       },
       {
-        metric: 'Sensitivity',
-        title: 'Pricing and decision support',
-        desc: 'Adjust price, demand, discount and food-cost assumptions. The app uses the existing unit-economics calculation engine and labels scenario outputs as projections, not forecasts.',
+        metric: 'WHY',
+        title: 'Make the next decision clearer',
+        desc: 'It helps a category manager see where to investigate instead of looking at sales alone. The figures are made up, so results are examples, not forecasts.',
       },
     ],
     approach:
-      'I organized the case as a three-minute workflow: diagnose the financial signal, compare product economics, then test an explicit commercial assumption. The downloadable executive report carries the same period definitions and simulated-data disclosure.',
+      'The case walks through three steps: check the overall numbers, compare categories and products, then test a decision. Its downloadable report uses the same figures and assumptions.',
     limit:
-      'The dataset is simulated and aggregated monthly. There are no transaction, customer, inventory or promotion-control records. The app does not forecast demand or prove promotion causality; scenario volume change is entered as an assumption.',
+      'All company data is fictional. The app cannot tell whether a real promotion caused a change, and it does not predict future demand. You enter the volume assumption yourself.',
     future: 'Connect verified transaction, inventory and campaign data, then test promotion and assortment decisions against controlled outcomes.',
   },
   {
