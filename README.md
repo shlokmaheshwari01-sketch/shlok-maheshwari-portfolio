@@ -1,8 +1,8 @@
 # Shlok Maheshwari
 
-[Portfolio](https://shlokmaheshwari01-sketch.github.io/shlok-maheshwari-portfolio/) · [Content notes](CONTENT_TODO.md)
+[Portfolio](https://shlokmaheshwari01-sketch.github.io/shlok-maheshwari-portfolio/) � [Content notes](CONTENT_TODO.md)
 
-A static, five-section portfolio built with Vite, JavaScript modules, Three.js and GSAP. It runs without an account, database, API key or paid service. It stores the selected theme in the visitor’s browser.
+A static, five-section portfolio built with Vite, JavaScript modules, Three.js and GSAP. It runs without an account, database, API key or paid service. It stores the selected theme in the visitor's browser.
 
 ## Run and test
 
@@ -32,11 +32,13 @@ To test an existing deployment, set the environment variable `SITE_URL` to its H
 | Case studies, screenshots, demo URLs and technologies | `src/js/projects-data.js` |
 | Hero badges, section headings and dialog structure | `index.html` |
 | Visual adjustments | `src/styles/portfolio.css` |
-| Social image and favicon | `public/share.jpg` at 1200 × 630 and `public/favicon.svg` |
+| Social image and favicon | `public/share.jpg` at 1200 x 630 and `public/favicon.svg` |
 
 Dates use YYYY-MM. Keep the newest role first and omit the end month only for a current role. The calendar and timeline read the same records. If adding another employer, extend its colors in `experience-canvas.js` and `portfolio.css`. Use trusted text only when editing the source.
 
-Project screenshots are 1600 × 900 WebP files under `public/projects`. Each slide pairs the numeric part of an image filename with a caption. ProfitLens and ValueTrack open separate views on one host. Their shared scenario screen appears in both case studies. Keep simulated data labelled and avoid uploading client records.
+Project screenshots are 1600 x 900 files under `public/projects`. Existing case studies use WebP; CategoryLens uses JPEG captures from its public production interface. Each slide pairs an image filename with a caption. ProfitLens and ValueTrack open separate views on one host. Their shared scenario screen appears in both case studies. Keep simulated data labelled and avoid uploading client records.
+
+CategoryLens is a standalone food category commercial intelligence project. Its case study, screenshots and live link describe the current public release. It uses simulated monthly aggregates and must not be presented as client work or as a demand forecast.
 
 The original, approved one-page document lives at `public/resume/shlok_cv.pdf`. Replace it only with another version approved for public distribution. Never commit an unapproved document, even temporarily. The browser's native PDF viewer handles desktop previews. PDF.js renders the first page on demand on touch devices. The new-tab and download actions always serve the full document.
 
@@ -64,7 +66,7 @@ Use anchor links, scrolling, Page Up, Page Down, Home and End to navigate. On ta
 
 ## Attribution
 
-Adapted from [Prashant Shukla’s MIT-licensed portfolio](https://github.com/prashant1873/me/tree/1cc964df1e7c3d66e6f2965109347b56c7d94a39). The original MIT notice is in LICENSE and distributed in the built site. Three.js and PDF.js notices are included in public. GSAP retains its own [license](https://gsap.com/standard-license/). The software license does not grant permission to reuse personal documents, names or portfolio screenshots.
+Adapted from [Prashant Shukla's MIT-licensed portfolio](https://github.com/prashant1873/me/tree/1cc964df1e7c3d66e6f2965109347b56c7d94a39). The original MIT notice is in LICENSE and distributed in the built site. Three.js and PDF.js notices are included in public. GSAP retains its own [license](https://gsap.com/standard-license/). The software license does not grant permission to reuse personal documents, names or portfolio screenshots.
 
 
 ## Company images
@@ -72,3 +74,4 @@ Adapted from [Prashant Shukla’s MIT-licensed portfolio](https://github.com/pra
 The experience cards, calendar entries and Three.js timeline share the logo configuration in `src/js/experience-data.js`. Keep each image's original pixel dimensions in the configuration. The `span` sets its width within the animated ring and `plate` sets a contrasting background when needed.
 
 [PATHtoIP](https://www.pathtoip.com/wp-content/themes/pathtoip_wp/assets/images/updated_logo.png) and [NK Kothari](https://nkkothari.com/images/nk-kothari.webp) supplied the artwork through their public sites. The two [Kalam Labs variants](https://github.com/prashant1873/me/tree/1cc964df1e7c3d66e6f2965109347b56c7d94a39/public/images/logos) match the provided reference. All corporate marks belong to their respective owners and identify past or current employers.
+
